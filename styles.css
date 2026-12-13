@@ -1,214 +1,459 @@
 /* ==============================
-   Basic Reset & Typography
+   Variabili
 ============================== */
-* {
+:root {
+    --bg: #09090d;
+    --surface: rgba(255, 255, 255, 0.035);
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --text: #f4f4f6;
+    --muted: #a1a1aa;
+    --subtle: #71717a;
+    --accent: #8b6cff;
+    --accent-light: #b4a0ff;
+    --accent-deep: #5e3de1;
+    --radius: 28px;
+}
+
+/* ==============================
+   Reset e base
+============================== */
+*,
+*::before,
+*::after {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
+html {
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+}
+
 body {
-    font-family: 'Manrope', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, "Noto Sans", sans-serif;
-    background: #0d0d0d;
-    color: white;
-    line-height: 1.5;
+    min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     flex-direction: column;
-    height: 100vh;
-    overflow: hidden; /* Prevent scrolling */
+    font-family: 'Manrope', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent-light);
+    outline-offset: 3px;
+}
+
+::selection {
+    background: var(--accent-deep);
+    color: #fff;
 }
 
 /* ==============================
-   Custom Colors
+   Sfondo
 ============================== */
-:root {
-    --background: #0d0d0d;
-    --white: #ffffff;
-    --white-icon: #b3b3b3;
-    --white-icon-tr: rgba(255, 255, 255, 0.1);
-    --sec: #5E3DE1; /* Updated primary color */
-}
-
-/* ==============================
-   Hero Section
-============================== */
-.hero {
-    flex-grow: 1;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    text-align: center;
-    padding: 1rem;
-}
-
-.hero-content {
-    max-width: 64rem;
-    width: 100%;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-}
-
-.hero-intro p {
-    font-size: 1rem;
-    line-height: 1.4;
-    color: var(--white-icon);
-}
-
-.hero-main {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.8rem;
-}
-
-.hero-main h1 {
-    font-size: 2.5rem;
-    font-weight: 700;
-    line-height: 1.2;
-    color: transparent;
-    background: linear-gradient(90deg, #fff, #b3b3b3);
-    -webkit-background-clip: text;
-    background-clip: text;
-}
-
-.hero-main p {
-    font-size: 1rem;
-    line-height: 1.5;
-    max-width: 80%;
-    color: var(--white-icon);
-}
-
-.hero-main .text-sec {
-    color: transparent;
-    background: linear-gradient(135deg, var(--sec) 25%, #8A6DF7 50%, var(--sec) 75%); /* Updated gradient middle color */
-    background-size: 300% 100%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    animation: shine 2.5s ease-in-out infinite;
-}
-
-/* ==============================
-   Social Links
-============================== */
-.social-links {
-    display: flex;
-    justify-content: center;
-    gap: 1.2rem;
-    padding-top: 0.8rem;
-    flex-wrap: wrap;
-}
-
-.social-links a {
-    color: var(--white-icon);
-    transition: color 0.3s ease;
-}
-
-.social-links a:hover {
-    color: var(--white);
-}
-
-.social-links svg {
-    width: 1.4rem;
-    height: 1.4rem;
-}
-
-/* ==============================
-   Logo Wall
-============================== */
-.logo-wall-container {
-    position: relative;
+.bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
     overflow: hidden;
-    width: 100%;
-    padding: 1rem 0;
+    pointer-events: none;
+}
+
+.glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.55;
+}
+
+.glow-1 {
+    width: 46rem;
+    height: 46rem;
+    top: -22rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: radial-gradient(circle, var(--accent-deep), transparent 65%);
+    animation: drift 18s ease-in-out infinite alternate;
+}
+
+.glow-2 {
+    width: 30rem;
+    height: 30rem;
+    bottom: -16rem;
+    right: -8rem;
+    background: radial-gradient(circle, #2b6cff, transparent 65%);
+    opacity: 0.3;
+}
+
+.grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
+}
+
+/* ==============================
+   Card centrale
+============================== */
+.page {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 46rem);
+    justify-content: center;
+    align-content: center;
+    padding: 3rem 1.25rem 1.5rem;
+}
+
+.card {
+    position: relative;
+    min-width: 0;
+    padding: 3rem 2.5rem 2.25rem;
     display: flex;
     flex-direction: column;
     align-items: center;
-}
-
-.logo-wall-title {
     text-align: center;
-    font-size: 0.9rem;
-    color: var(--white-icon);
-    margin-bottom: 0.8rem;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015));
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.06) inset,
+        0 30px 80px -20px rgba(0, 0, 0, 0.6);
 }
 
-#logo-wall {
-    display: flex;
-    gap: 2rem;
-    width: max-content;
-    filter: grayscale(80%);
-    opacity: 0.75;
-}
-
-.logo-wall-fade {
-    pointer-events: none;
+/* Bordo luminoso in alto */
+.card::before {
+    content: "";
     position: absolute;
-    top: 0;
-    bottom: 0;
-    width: 3rem;
-    z-index: 20;
+    top: -1px;
+    left: 20%;
+    right: 20%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent-light), transparent);
+    opacity: 0.7;
 }
 
-.logo-wall-fade.left {
-    left: 0;
-    background-image: linear-gradient(to right, var(--background), transparent);
+/* ==============================
+   Avatar
+============================== */
+.avatar {
+    width: 76px;
+    height: 76px;
+    padding: 2px;
+    border-radius: 50%;
+    background: conic-gradient(from 180deg, var(--accent-deep), var(--accent-light), #2b6cff, var(--accent-deep));
+    box-shadow: 0 10px 40px -8px rgba(139, 108, 255, 0.6);
+    margin-bottom: 1.5rem;
+    animation: pop 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
 }
 
-.logo-wall-fade.right {
-    right: 0;
-    background-image: linear-gradient(to left, var(--background), transparent);
+.avatar span {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #121218;
+    color: var(--text);
 }
 
-.logo-item {
+.avatar svg {
+    width: 58%;
+    height: 58%;
+}
+
+/* ==============================
+   Testi
+============================== */
+.eyebrow {
+    display: inline-block;
+    padding: 0.35rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    font-size: 0.875rem;
+    color: var(--muted);
+}
+
+.eyebrow strong {
+    color: var(--text);
+    font-weight: 600;
+}
+
+h1 {
+    margin-top: 1.1rem;
+    font-size: clamp(2.3rem, 7vw, 4rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    background: linear-gradient(180deg, #ffffff 30%, #b9b3d6);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.lead {
+    margin-top: 1.1rem;
+    max-width: 34rem;
+    font-size: 1.05rem;
+    color: var(--muted);
+}
+
+.accent {
+    color: var(--accent-light);
+    font-weight: 600;
+}
+
+/* ==============================
+   Pulsanti
+============================== */
+.actions {
+    margin-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    height: 48px;
+    padding: 0 1.4rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.95rem;
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.25) inset,
+        0 8px 24px -6px rgba(94, 61, 225, 0.7);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary svg {
+    width: 1.1rem;
+    height: 1.1rem;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.25) inset,
+        0 14px 32px -6px rgba(94, 61, 225, 0.85);
+}
+
+.socials {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.icon-btn {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.icon-btn svg {
+    width: 1.3rem;
+    height: 1.3rem;
+}
+
+.icon-btn:hover {
+    color: var(--text);
+    border-color: var(--border-strong);
+    background: rgba(255, 255, 255, 0.07);
+    transform: translateY(-2px);
+}
+
+/* ==============================
+   Stack (carosello loghi)
+============================== */
+.stack {
+    width: 100%;
+    margin-top: 2.5rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--border);
+}
+
+.stack-title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--subtle);
+    margin-bottom: 1rem;
+}
+
+.marquee {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 40s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+    animation-play-state: paused;
+}
+
+.marquee-group {
+    display: flex;
+    gap: 0.6rem;
+    padding-right: 0.6rem;
+    list-style: none;
+}
+
+.marquee-group li {
     display: flex;
     align-items: center;
-    gap: 0.4rem;
-    transition: all 0.3s;
-}
-
-.logo-item img {
-    height: 1.4rem;
-    width: auto;
-    object-fit: contain;
-    opacity: 0.6;
-    transition: transform 0.3s, filter 0.3s, opacity 0.3s;
-}
-
-.logo-item:hover img {
-    transform: scale(1.15);
-    filter: grayscale(0%);
-    opacity: 1;
-}
-
-.logo-item span {
-    font-size: 0.8rem;
-    line-height: 1.2rem;
+    gap: 0.5rem;
+    padding: 0.45rem 0.9rem 0.45rem 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.03);
+    white-space: nowrap;
+    font-size: 0.85rem;
     font-weight: 500;
-    color: var(--white-icon);
+    color: var(--muted);
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.marquee-group li:hover {
+    color: var(--text);
+    border-color: var(--border-strong);
+}
+
+.marquee-group img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+}
+
+/* Loghi troppo scuri sullo sfondo nero */
+.marquee-group img[src$="mysql.svg"] {
+    filter: brightness(2.4) saturate(0.8);
 }
 
 /* ==============================
    Footer
 ============================== */
 footer {
-    padding: 1.2rem;
+    padding: 1.5rem 1rem 2rem;
     text-align: center;
-    color: var(--white-icon);
-    border-top: 1px solid var(--white-icon-tr);
-    font-size: 0.9rem;
+    font-size: 0.85rem;
+    color: var(--subtle);
 }
 
 /* ==============================
-   Animations
+   Animazioni
 ============================== */
-@keyframes shine {
-    0% { background-position: 100% 50%; }
-    30%, 70% { background-position: 0% 50%; }
-    100% { background-position: 100% 50%; }
+.reveal {
+    animation: reveal 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(var(--d, 0) * 80ms);
+}
+
+@keyframes reveal {
+    from { opacity: 0; transform: translateY(14px); filter: blur(4px); }
+    to   { opacity: 1; transform: none; filter: none; }
+}
+
+@keyframes pop {
+    from { opacity: 0; transform: scale(0.8); }
+    to   { opacity: 1; transform: none; }
+}
+
+@keyframes marquee {
+    to { transform: translateX(-50%); }
+}
+
+@keyframes drift {
+    to { transform: translateX(-42%) translateY(3rem) scale(1.1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .marquee-track {
+        animation: none;
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 100%;
+    }
+
+    .marquee {
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+
+    .marquee-group {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding-right: 0;
+    }
+
+    .marquee-group[aria-hidden="true"] {
+        display: none;
+    }
+}
+
+/* ==============================
+   Responsive
+============================== */
+@media (max-width: 640px) {
+    .page {
+        padding: 1.5rem 0.9rem 0.5rem;
+    }
+
+    .card {
+        padding: 2.25rem 1.25rem 1.75rem;
+        border-radius: 22px;
+    }
+
+    .br-desktop {
+        display: none;
+    }
+
+    .lead {
+        font-size: 1rem;
+    }
+
+    .btn-primary {
+        width: 100%;
+        justify-content: center;
+    }
 }
