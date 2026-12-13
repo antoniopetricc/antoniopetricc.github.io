@@ -319,6 +319,7 @@ h1 {
     display: flex;
     width: max-content;
     animation: marquee 40s linear infinite;
+    will-change: transform;
 }
 
 .marquee:hover .marquee-track {
